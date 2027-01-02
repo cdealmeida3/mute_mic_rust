@@ -16,5 +16,6 @@ if command -v gsettings >/dev/null && gsettings list-keys $schema >/dev/null 2>&
     gsettings set $schema custom-keybindings "$list"
     dconf reset -f "$path" 2>/dev/null
     gsettings reset $schema control-center-static
+    systemctl --user restart org.gnome.SettingsDaemon.MediaKeys.target 2>/dev/null
 fi
 echo "Mic Toggle removed."

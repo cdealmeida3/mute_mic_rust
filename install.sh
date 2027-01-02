@@ -45,8 +45,11 @@ if command -v gsettings >/dev/null && gsettings list-keys $schema >/dev/null 2>&
     gsettings set $schema.custom-keybinding:$path name 'Mic Toggle'
     gsettings set $schema.custom-keybinding:$path command "$bin toggle"
     gsettings set $schema.custom-keybinding:$path binding 'XF86Tools'
-    # GNOME opens Settings on this key by default; free it.
+    # GNOME opens Settings on this key by default and only lets go of it when its
+    # shortcut service starts, so free the key and restart the service.
     gsettings set $schema control-center-static "['']"
+    systemctl --user restart org.gnome.SettingsDaemon.MediaKeys.target 2>/dev/null \
+        || echo "Log out and back in for the F13 shortcut to take effect."
     echo "F13 now toggles the microphone."
 else
     echo "Bind F13 to '$bin toggle' in your desktop's keyboard shortcuts."
